@@ -1,0 +1,14 @@
+name: victim-release
+on:
+  push:
+    tags: ['v*']
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        id: c
+        with:
+          path: build
+          key: release-build-cache
+      - run: echo "R9TAGRESTORE ref=$GITHUB_REF hit=${{ steps.c.outputs.cache-hit }} content=$(cat build/out.txt 2>/dev/null)"
